@@ -1,27 +1,6 @@
-# Online Mini Quiz - Kodlama Standartları Dokümanı (Coding Standards)
-
-## 1. Amaç ve Kapsam
-Bu doküman, **Online Mini Quiz** yazılım projesi kapsamında geliştirilecek tüm Java kaynak kodlarının ve veritabanı yapılarının okunabilir, sürdürülebilir ve tutarlı olması için uyulması gereken yazılım geliştirme standartlarını tanımlar.
-
-## 2. İsimlendirme Kuralları (Naming Conventions)
-* **Sınıf İsimleri (Classes):** `PascalCase` kullanılır (Örn: `QuizFrame`, `QuizService`, `QuizRepository`, `DBConnection`).
-* **Metot ve Fonksiyon İsimleri:** `camelCase` kullanılır ve fiil ile başlar (Örn: `calculateScore()`, `getQuestions()`).
-* **Değişken İsimleri:** `camelCase` kullanılır, anlamlı ve açıklayıcı seçilir (Örn: `totalScore`, `currentQuestionIndex`). Tek harfli (`a`, `x`) değişkenlerden kaçınılır.
-* **Sabitler (Constants):** Tamamı büyük harf ve alt çizgi (`UPPER_SNAKE_CASE`) ile yazılır (Örn: `MAX_QUESTION_COUNT = 20`).
-* **Veritabanı Tablo ve Sütun İsimleri:** Küçük harf ve alt çizgi (`snake_case`) kullanılır (Örn: `quiz_results`, `user_id`).
-
-## 3. Kod Formatlama ve Girinti Yapısı
-* **Girintileme (Indentation):** Her blok seviyesinde 4 boşluk (4 spaces) kullanılır.
-* **Süslü Parantezler (`{ }`):** Açılış parantezi aynı satırın sonunda yer alır, tek satırlık `if/for` bloklarında dahi parantez kullanılır.
-* **Satır Uzunluğu:** Bir kod satırı 100–120 karakteri geçmemelidir.
-
-## 4. Yorum Satırları ve Dokümantasyon
-* Her sınıfın ve karmaşık metodun üstüne amacını, parametrelerini ve dönüş değerini açıklayan Javadoc yorumu eklenir.
-* Yalnızca karmaşık iş mantığını açıklamak için satır içi yorum kullanılır; kendini açıkça anlatan kodlara gereksiz yorum yazılmaz.
-
-## 5. Hata Yönetimi (Exception Handling)
-* Veritabanı bağlantıları (`DBConnection`) ve kullanıcı girişlerinde olası hatalar `try-catch` blokları ile yakalanır.
-* `catch` blokları kesinlikle boş bırakılmaz; kullanıcıya anlaşılır hata mesajı gösterilir ve hata loglanır.
-
-## 6. Sürüm Kontrol (Git & Commit) Kuralları
-* Commit mesajlarının başına ilgili kategori etiketi eklenir (Örn: `[DEV] Quiz arayüzü kodlandı`, `[DOC] Kodlama standartları eklendi`, `[SQA] Birim testler eklendi`).
+QuizFlow (Online Mini Quiz) - Kodlama Standartları Dokümanı (Coding Standards)1. Amaç ve KapsamBu doküman, QuizFlow (Online Mini Quiz) yazılım projesi kapsamında geliştirilen tüm Java Swing arayüzlerinin, iş mantığı servislerinin, veri erişim sınıflarının, birim testlerinin ve MySQL veritabanı (quizflow_db) yapılarının okunabilir, sürdürülebilir ve tutarlı olması için uyulması gereken yazılım geliştirme standartlarını tanımlar.  
+ İsimlendirme Kuralları (Naming Conventions)Sınıf ve Diyalog İsimleri (Classes): PascalCase kullanılır ve sınıfın sorumluluğunu son ekle belirtir (Örn: LoginFrame, QuizFrame, QuestionManagerDialog, GradesDialog, ResultSummaryDialog, QuizService, ValidationService, QuizRepository, QuizResultRepository, UserRepository, DBConnection, PdfExporter, SessionStorage).Enum ve Özel İstisna Sınıfları: PascalCase kullanılır; istisna sınıfları Exception ekiyle biter, enum değerleri UPPER_SNAKE_CASE yazılır (Örn: UserRole içinde STUDENT, TEACHER, ADMIN; özel hata sınıfı InvalidAnswerException).Metot ve Fonksiyon İsimleri: camelCase kullanılır ve fiil ile başlar; boolean döndüren doğrulama metotları is ön eki alır (Örn: getQuizQuestions(), validateAnswer(), findQuestions(), isValidStudentNumber(), isValidTeacherId(), validateStudentLogin()).Değişken İsimleri: camelCase kullanılır, anlamlı ve açıklayıcı seçilir (Örn: studentNumber, teacherId, displayName, questions). Tek harfli (a, x) değişkenlerden kaçınılır.Sabitler (Constants): Tamamı büyük harf ve alt çizgi (UPPER_SNAKE_CASE) ile yazılır (Örn: VALID_OPTIONS = Set.of("A", "B", "C", "D")).Test Sınıfları: Test edilen sınıfın adına Test eki getirilerek src/test/java/org/example/ altında tutulur (Örn: QuizServiceTest, ValidationServiceTest).Veritabanı, Tablo ve Sütun İsimleri: Küçük harf ve alt çizgi (snake_case) kullanılır (Örn: veritabanı quizflow_db; tablolar students, teachers, admins, questions, quiz_results; sütunlar student_number, teacher_id, question_text, correct_option, created_at).
+Kod Formatlama ve Girinti YapısıGirintileme (Indentation): Her blok seviyesinde 4 boşluk (4 spaces) kullanılır.Süslü Parantezler ({ }): Açılış parantezi aynı satırın sonunda yer alır; tek satırlık if ve for bloklarında dahi süslü parantez kullanılır.Satır Uzunluğu: Bir kod satırı 100–120 karakteri geçmemelidir.Katmanlı Yapı ve Dosya Düzeni: Java kaynak kodları src/main/java/org/example/, SQL kurulum ve başlangıç verisi scriptleri src/main/resources/db/ (schema.sql, seed.sql), JUnit 5 birim testleri ise src/test/java/org/example/ dizininde tutulur. 
+Yorum Satırları ve DokümantasyonHer sınıfın ve genel (public) metodun üstüne amacını, parametrelerini (@param), dönüş değerini (@return) ve fırlattığı istisnaları (@throws) açıklayan Javadoc yorumu eklenir.Yalnızca karmaşık iş mantığını veya doğrulama kurallarını (örneğin 10 haneli öğrenci numarası ve 6 haneli öğretmen ID regex kontrolleri) açıklamak için satır içi yorum kullanılır; kendini açıkça anlatan kodlara gereksiz yorum yazılmaz.
+Hata Yönetimi (Exception Handling)Veritabanı bağlantıları (DBConnection), SQL işlemleri (QuizRepository, QuizResultRepository, UserRepository), dosya/PDF dışa aktarım işlemleri (PdfExporter, SessionStorage) ve kullanıcı girişlerinde olası hatalar try-catch blokları ile yakalanır.İş mantığı ve doğrulama ihlallerinde anlamlı mesajlarla uygun istisnalar fırlatılır (Örn: geçersiz/boş cevaplarda InvalidAnswerException, eksik veya hatalı giriş parametrelerinde IllegalArgumentException).catch blokları kesinlikle boş bırakılmaz; kullanıcıya arayüz üzerinden anlaşılır hata mesajı gösterilir ve hata kaydedilir.  
+Sürüm Kontrol (Git & Commit) KurallarıCommit mesajlarının başına ilgili Kanban kategori etiketi eklenir:[DEV] — Geliştirme değişiklikleri (Örn: [DEV] LoginFrame ve ValidationService eklendi)[DOC] — Dokümantasyon güncellemeleri (Örn: [DOC] Kodlama standartları dokümanı güncellendi)[SQA] — Test ve kalite güvence çalışmaları (Örn: [SQA] QuizServiceTest ve ValidationServiceTest eklendi)  Derleme çıktıları ve IDE geçici dosyaları .gitignore ile hariç tutularak repoya gönderilmez.
